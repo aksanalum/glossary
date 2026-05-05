@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📘 Глоссарий — Аффилейт iGaming</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;background:#F5F0E8;display:flex;height:100vh;overflow:hidden}
+#sidebar{width:260px;min-width:260px;background:#1C1C2E;display:flex;flex-direction:column;overflow:hidden;box-shadow:4px 0 20px rgba(0,0,0,.3);z-index:10;flex-shrink:0}
+.sb-head{padding:20px 16px 12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sb-label{color:#C8B89A;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px;font-family:sans-serif}
+.sb-title{color:#fff;font-size:1.1rem;font-weight:bold}
+.sb-search{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.sb-search input{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:7px 10px;color:#fff;font-size:.82rem;outline:none;font-family:sans-serif}
+#search-results{margin-top:8px;max-height:200px;overflow-y:auto}
+.sr-item{padding:6px 8px;border-radius:4px;cursor:pointer;margin-bottom:2px;background:rgba(255,255,255,.05)}
+.sr-item:hover{background:rgba(200,184,154,.15)}
+.sr-term{color:#C8B89A;font-size:.82rem;font-weight:bold;font-family:sans-serif}
+.sr-ch{color:#888;font-size:.72rem;font-family:sans-serif}
+#nav{flex:1;overflow-y:auto;padding:8px 0}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 16px;cursor:pointer;border-left:3px solid transparent;transition:all .15s}
+.nav-item:hover{background:rgba(200,184,154,.08)}
+.nav-item.active{background:rgba(200,184,154,.15);border-left-color:#C8B89A}
+.nav-num{color:rgba(200,184,154,.5);font-size:.65rem;font-family:sans-serif;letter-spacing:.08em}
+.nav-name{color:#aaa;font-size:.82rem;font-family:sans-serif}
+.nav-item.active .nav-name{color:#C8B89A}
+.nav-icon{font-size:1rem;min-width:20px}
+.sb-foot{padding:10px 16px;border-top:1px solid rgba(255,255,255,.06);color:#555;font-size:.7rem;font-family:sans-serif}
+#main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+#topbar{height:48px;background:#2A2440;display:flex;align-items:center;padding:0 20px;gap:12px;box-shadow:0 2px 8px rgba(0,0,0,.2);flex-shrink:0}
+#menu-btn{background:none;border:none;color:#C8B89A;font-size:1.2rem;cursor:pointer;padding:4px 6px;border-radius:4px}
+#breadcrumb{color:#C8B89A;font-size:.8rem;font-family:sans-serif;opacity:.7}
+#nav-btns{margin-left:auto;display:flex;gap:8px}
+.nav-btn{background:rgba(200,184,154,.1);border:1px solid rgba(200,184,154,.2);color:#C8B89A;padding:4px 12px;border-radius:4px;cursor:pointer;font-size:.78rem;font-family:sans-serif}
+.nav-btn.next{background:rgba(200,184,154,.15);border-color:rgba(200,184,154,.3)}
+#content{flex:1;overflow-y:auto;padding:40px 48px 80px}
+#content-inner{max-width:860px;margin:0 auto}
+/* cover */
+.cover-wrap{text-align:center;padding-top:60px}
+.cover-icon{font-size:4rem;margin-bottom:24px}
+.cover-super{font-family:sans-serif;font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:#9B8B6E;margin-bottom:12px}
+.cover-h1{font-size:2.8rem;font-weight:bold;color:#1C1C2E;line-height:1.2;margin-bottom:8px}
+.cover-h2{font-size:1.4rem;color:#6B5B45;font-weight:normal;margin-bottom:40px}
+.cover-line{width:80px;height:2px;background:#C8B89A;margin:0 auto 40px}
+.cover-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:540px;margin:0 auto 48px}
+.stat-box{background:#fff;border-radius:10px;padding:20px 12px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.stat-n{font-size:1.8rem;font-weight:bold;color:#1C1C2E}
+.stat-l{font-size:.75rem;color:#9B8B6E;font-family:sans-serif}
+.cover-btn{background:#1C1C2E;color:#C8B89A;border:none;padding:14px 32px;border-radius:8px;font-size:.95rem;cursor:pointer;font-family:sans-serif;letter-spacing:.05em}
+/* toc */
+.toc-items{display:flex;flex-direction:column;gap:4px;margin-top:24px}
+.toc-item{display:flex;align-items:center;gap:14px;padding:14px 18px;background:#fff;border-radius:8px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.05);transition:transform .1s,box-shadow .1s;text-decoration:none}
+.toc-item:hover{transform:translateX(4px);box-shadow:0 3px 12px rgba(0,0,0,.1)}
+.toc-icon{font-size:1.4rem;min-width:32px}
+.toc-name{font-size:1rem;color:#1C1C2E;font-weight:bold}
+.toc-count{font-size:.78rem;color:#9B8B6E;font-family:sans-serif;margin-top:2px}
+.toc-arr{color:#C8B89A;font-size:.85rem;font-family:sans-serif;margin-left:auto}
+/* chapter head */
+.ch-super{font-family:sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#9B8B6E;margin-bottom:8px}
+.ch-h1{font-size:2rem;color:#1C1C2E;font-weight:bold;margin-bottom:6px}
+.ch-line{width:48px;height:3px;background:#C8B89A;margin-bottom:32px;border-radius:2px}
+.ch-intro{color:#6B5B45;font-size:.92rem;margin-bottom:32px;line-height:1.6}
+/* legend */
+.legend{display:flex;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:6px;font-family:sans-serif;font-size:.75rem}
+.legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+/* term cards */
+.term-list{display:flex;flex-direction:column;gap:12px}
+.term-card{background:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.06);overflow:hidden;border:1px solid #EAE0D0}
+.term-header{display:flex;align-items:center;padding:14px 18px;cursor:pointer;gap:14px;user-select:none}
+.term-header:hover{background:#faf8f5}
+.term-num{min-width:36px;height:36px;border-radius:8px;background:#1C1C2E;display:flex;align-items:center;justify-content:center;color:#C8B89A;font-size:.65rem;font-weight:bold;font-family:sans-serif;flex-shrink:0}
+.term-name{font-size:1.05rem;font-weight:bold;color:#1C1C2E}
+.term-full{font-size:.8rem;color:#9B8B6E;font-style:italic;margin-top:2px;font-family:sans-serif}
+.term-arrow{color:#C8B89A;font-size:.9rem;margin-left:auto;transition:transform .2s;flex-shrink:0}
+.term-arrow.open{transform:rotate(180deg)}
+.term-body{border-top:1px solid #F0E8D8}
+.term-def{padding:14px 18px 14px 68px;border-bottom:1px solid #F0E8D8}
+.term-def-label{font-size:.72rem;font-family:sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#9B8B6E;margin-bottom:6px}
+.term-def-text{font-size:.92rem;color:#3D3D3D;line-height:1.65}
+.term-simple{padding:14px 18px 16px 68px;background:#F6FBF3}
+.term-simple-label{font-size:.72rem;font-family:sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#558B2F;margin-bottom:6px}
+.term-simple-text{font-size:.92rem;color:#2E5A1C;line-height:1.65;font-style:italic}
+.term-hint{text-align:center;margin-top:24px;font-family:sans-serif;font-size:.78rem;color:#9B8B6E}
+/* formulas */
+.formula-cards{display:flex;flex-direction:column;gap:20px;margin-bottom:48px}
+.formula-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06);border:1px solid #EAE0D0}
+.formula-head{padding:12px 18px}
+.formula-head-title{color:#fff;font-family:sans-serif;font-weight:bold;font-size:.95rem}
+.formula-body{padding:16px 18px}
+.formula-code{background:#F0EAE0;border-left:4px solid #C8B89A;border-radius:6px;padding:12px 16px;font-family:monospace;font-size:.85rem;color:#1C1C2E;margin-bottom:14px;white-space:pre-wrap;line-height:1.7}
+.formula-note{font-size:.88rem;color:#555;line-height:1.65;margin-bottom:12px}
+.formula-tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{padding:3px 12px;border-radius:20px;font-size:.78rem;font-family:sans-serif;font-weight:bold}
+.tag.good{background:#E8F5E9;color:#2E7D32;border:1px solid #A5D6A7}
+.tag.bad{background:#FFEBEE;color:#C62828;border:1px solid #EF9A9A}
+.tag.warn{background:#FFF8E1;color:#E65100;border:1px solid #FFE082}
+/* signal table */
+.signal-table{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06);border:1px solid #EAE0D0}
+.signal-head{display:grid;grid-template-columns:1fr 1.2fr 1.2fr 1.4fr;background:#1C1C2E;padding:10px 16px}
+.signal-head span{color:#C8B89A;font-family:sans-serif;font-size:.75rem;text-transform:uppercase;letter-spacing:.07em}
+.signal-row{display:grid;grid-template-columns:1fr 1.2fr 1.2fr 1.4fr;padding:11px 16px;border-bottom:1px solid #F0E8D8}
+.signal-row:last-child{border-bottom:none}
+.signal-row:nth-child(even){background:#FAFAF8}
+.signal-metric{font-weight:bold;color:#1C1C2E;font-size:.85rem;font-family:sans-serif}
+.signal-good{color:#2E7D32;font-size:.83rem;font-family:sans-serif}
+.signal-bad{color:#C62828;font-size:.83rem;font-family:sans-serif}
+.signal-action{color:#555;font-size:.82rem;font-family:sans-serif}
+/* cases */
+.case-list{display:flex;flex-direction:column;gap:14px}
+.case-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06);border:1px solid #EAE0D0}
+.case-top{display:flex;align-items:flex-start;gap:12px;padding:14px 18px;border-bottom:1px solid #F0E8D8;flex-wrap:wrap}
+.case-criterion{display:inline-block;background:#1C1C2E;color:#C8B89A;font-size:.7rem;font-family:sans-serif;font-weight:bold;padding:2px 10px;border-radius:4px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.case-title{font-size:1rem;font-weight:bold;color:#1C1C2E;line-height:1.3}
+.case-badge{margin-left:auto;font-size:.75rem;font-family:sans-serif;font-weight:bold;padding:3px 12px;border-radius:20px;white-space:nowrap;align-self:center}
+.case-sit{padding:14px 18px;border-bottom:1px solid #F0E8D8}
+.case-sit-label{font-size:.72rem;font-family:sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#9B8B6E;margin-bottom:6px}
+.case-sit-text{font-size:.9rem;color:#3D3D3D;line-height:1.65}
+.case-act{padding:14px 18px;background:#F6F2EC}
+.case-act-label{font-size:.72rem;font-family:sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#8B7355;margin-bottom:6px}
+.case-act-text{font-size:.9rem;color:#4A3728;line-height:1.65}
+/* section headers */
+.sec-super{font-family:sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#9B8B6E;margin-bottom:8px}
+.sec-h2{font-size:1.4rem;color:#1C1C2E;font-weight:bold;margin-bottom:8px}
+.sec-intro{color:#6B5B45;font-size:.88rem;margin-bottom:20px}
+/* mobile */
+@media(max-width:640px){
+  #content{padding:24px 16px 60px}
+  .ch-h1{font-size:1.5rem}
+  .cover-h1{font-size:2rem}
+  .signal-head,.signal-row{grid-template-columns:1fr 1fr;gap:4px}
+  .signal-head span:nth-child(3),.signal-head span:nth-child(4),.signal-row .signal-bad,.signal-row .signal-action{display:none}
+  .case-top{flex-direction:column}
+  .case-badge{margin-left:0}
+  .term-def,.term-simple{padding-left:18px}
+}
+</style>
+</head>
+<body>
+
+<div id="sidebar">
+  <div class="sb-head">
+    <div class="sb-label">iGaming Affiliate</div>
+    <div class="sb-title">Глоссарий</div>
+  </div>
+  <div class="sb-search">
+    <input type="text" id="search-input" placeholder="🔍 Найти термин..." oninput="doSearch(this.value)">
+    <div id="search-results"></div>
+  </div>
+  <div id="nav"></div>
+  <div class="sb-foot">100+ терминов · 11 глав</div>
+</div>
+
+<div id="main">
+  <div id="topbar">
+    <button id="menu-btn" onclick="toggleSidebar()">☰</button>
+    <div id="breadcrumb">📘 Глоссарий</div>
+    <div id="nav-btns"></div>
+  </div>
+  <div id="content">
+    <div id="content-inner"></div>
+  </div>
+</div>
+
+<script>
+const CHAPTERS = [
+  {id:"cover",title:"Обложка",icon:"📘",type:"cover"},
+  {id:"toc",title:"Содержание",icon:"📋",type:"toc"},
+  {id:"ch1",title:"Трафик и лиды",icon:"🔗",type:"glossary",terms:[
+    {term:"FTD",full:"First Time Deposit",def:"Первый депозит нового игрока. Ключевой KPI в аффилейт-программах — без FTD лид не засчитывается и не оплачивается. Именно FTD подтверждает, что привлечённый игрок реален и активен.",simple:"Человек пришёл по нашей ссылке и первый раз положил деньги на сайт. Пока он не заплатил — он нам не считается. Вот он заплатил — вот это и есть FTD."},
+    {term:"FD",full:"First Deposit",def:"Первый депозит игрока. Используется как синоним FTD, однако в некоторых системах может отличаться — например, учитывать только сумму без привязки к источнику трафика.",simple:"То же самое что FTD — просто некоторые компании называют это по-другому. Разница только в деталях системы учёта."},
+    {term:"Lead / Лид",full:"Lead",def:"Потенциальный игрок, выполнивший целевое действие: зарегистрировался, кликнул по ссылке или оставил контакт. Без депозита — ещё не засчитываемый лид.",simple:"Человек который заинтересовался — нажал, зашёл, может даже зарегистрировался. Но деньги ещё не положил. Это как посетитель магазина, который пока только смотрит витрину."},
+    {term:"Registration",full:"Регистрация",def:"Факт создания аккаунта игроком на платформе оператора. Первый шаг воронки. Сам по себе не оплачивается, если не совпадает с моделью CPL.",simple:"Человек создал аккаунт на сайте казино. Это хорошо, но нам за это обычно не платят — нужно чтобы он ещё и деньги внёс."},
+    {term:"CR",full:"Conversion Rate",def:"Процент пользователей, выполнивших целевое действие, от общего числа кликов. CR = FTD / Клики × 100%. Ключевой показатель качества трафика.",simple:"Из 100 человек которые кликнули по ссылке — сколько из них реально занесли деньги? Если 3 человека — CR = 3%. Чем выше цифра, тем лучше наш трафик."},
+    {term:"Click / Клик",full:"Click",def:"Переход пользователя по аффилейт-ссылке. Клики фиксируются трекером и являются отправной точкой воронки привлечения.",simple:"Кто-то нажал на нашу ссылку и перешёл на сайт казино. Это самое начало — человек просто зашёл посмотреть."},
+    {term:"Unique Click",full:"Уникальный клик",def:"Клик от уникального пользователя (по IP или cookie). Позволяет исключить повторные переходы и точнее измерить охват аудитории.",simple:"Один и тот же человек может нажать на ссылку 5 раз — но засчитается только 1 уникальный клик. Нам важно сколько разных людей пришло."},
+    {term:"Impression",full:"Показ",def:"Факт отображения рекламного материала пользователю. Используется для расчёта CTR (кликабельности) баннеров и объявлений.",simple:"Баннер просто показался человеку на экране — он его увидел, но мог даже не нажать. Как билборд на дороге."},
+    {term:"CTR",full:"Click-Through Rate",def:"Кликабельность рекламного материала. CTR = Клики / Показы × 100%. Показывает эффективность баннеров и объявлений.",simple:"Из 1000 человек кто увидел баннер — сколько на него нажали? Если 10 человек — CTR = 1%. Маленький CTR = баннер скучный или не цепляет."},
+    {term:"Sub-ID",full:"Суб-идентификатор",def:"Дополнительный параметр в трекинговой ссылке для сегментации трафика по источнику, кампании, площадке или баннеру.",simple:"Это как пометка на посылке — «пришла с этого сайта, с этого баннера, в эту дату». Помогает понять откуда конкретно пришли хорошие игроки."},
+    {term:"Postback",full:"Постбек",def:"Серверное уведомление от оператора в систему аффилейта о совершённом событии (регистрации, депозите). Обеспечивает автоматическое отслеживание конверсий.",simple:"Когда игрок внёс деньги, казино автоматически отправляет нам сигнал: «Эй, твой игрок заплатил!» — компьютер говорит компьютеру, без людей."},
+    {term:"Pixel",full:"Пиксель",def:"Скрипт отслеживания, встроенный в страницу оператора для фиксации конверсий. Альтернатива постбеку для клиентского отслеживания.",simple:"Маленький невидимый код на сайте казино, который следит за тем что делает наш игрок. Как тихий свидетель — стоит в углу и записывает всё."},
+    {term:"Cookie",full:"Куки",def:"Файлы, хранящие информацию об аффилейт-переходе в браузере пользователя. Cookie-период определяет, как долго засчитывается переход после клика.",simple:"Когда человек нажал нашу ссылку, в его браузере остаётся «метка». Если он вернётся через 20 дней — метка всё ещё помнит что он пришёл от нас."},
+    {term:"Cookie Lifetime",full:"Срок жизни куки",def:"Период, в течение которого регистрация или депозит засчитывается конкретному аффилейту. Обычно составляет 30–90 дней.",simple:"Метка в браузере живёт, например, 30 дней. Если человек кликнул в январе, а зарегистрировался в феврале — уже не наш. Срок вышел."},
+    {term:"Last Click Attribution",full:"Атрибуция по последнему клику",def:"Модель атрибуции, при которой конверсия засчитывается источнику, сделавшему последний клик перед целевым действием. Наиболее распространена в iGaming.",simple:"Если игрок видел рекламу от 3 разных партнёров, а зарегистрировался после последней ссылки — деньги получает тот кто был последним."}
+  ]},
+  {id:"ch2",title:"Финансовые показатели",icon:"💰",type:"glossary",terms:[
+    {term:"RD",full:"Repeat Deposit",def:"Повторный депозит игрока после первого. Часто используется как KPI качества: высокое количество RD указывает на лояльного и активного игрока.",simple:"Игрок уже заносил деньги раньше и пришёл снова. Это хороший знак — значит ему понравилось и он не просто зашёл за бонусом один раз."},
+    {term:"Deposit Sum",full:"Сумма депозитов",def:"Общая сумма всех депозитов игроков за выбранный период. Напрямую влияет на доход оператора и размер комиссии аффилейта в RevShare-модели.",simple:"Сколько денег в сумме все игроки партнёра положили на счёт за месяц. Чем больше — тем больше казино зарабатывает, и тем больше достаётся нам."},
+    {term:"Baseline",full:"Базовая сумма",def:"Минимальная сумма депозитов, которую игрок должен внести, чтобы считаться валидным. Игроки ниже baseline могут не засчитываться и не оплачиваться.",simple:"Минимальная планка — игрок должен занести хотя бы $20 (или другую сумму), иначе он «не считается». Защита от людей которые вносят $1 и уходят."},
+    {term:"GGR",full:"Gross Gaming Revenue",def:"Валовый игровой доход = Ставки игроков − Выигрыши игроков. Основной показатель дохода казино до вычета расходов.",simple:"Игроки поставили $1000, казино выплатило $700 выигрышей — GGR = $300. Это «грязная» прибыль казино, ещё до того как вычли бонусы и расходы."},
+    {term:"NGR",full:"Net Gaming Revenue",def:"Чистый игровой доход = GGR − Бонусы − Комиссии платёжных систем − Налоги. Именно NGR чаще всего является базой для расчёта RevShare.",simple:"GGR минус все расходы: бонусы, банковские комиссии, налоги. То что реально осталось в кассе казино. С этой суммы нам и считают долю в RevShare."},
+    {term:"NRC",full:"Net Revenue Contribution",def:"Аналог NGR, используемый некоторыми операторами. Может включать дополнительные вычеты (расходы на безопасность, фрод-чарджи).",simple:"Почти то же самое что NGR, просто некоторые операторы так это называют. Может быть чуть меньше NGR — они вычитают ещё дополнительные свои расходы."},
+    {term:"RevShare",full:"Revenue Share",def:"Модель выплат, при которой аффилейт получает процент от NGR/GGR привлечённых игроков. Обеспечивает пассивный долгосрочный доход.",simple:"Партнёр приводит игроков и получает, например, 30% от того что они проигрывают каждый месяц — навсегда, пока эти игроки играют."},
+    {term:"CPA",full:"Cost Per Acquisition",def:"Модель выплат, при которой аффилейт получает фиксированную сумму за каждого квалифицированного игрока (обычно после FTD + выполнения условий).",simple:"Партнёр приводит игрока который выполнил условия — и сразу получает фиксированную сумму, например $100. Быстрые деньги, но один раз."},
+    {term:"CPL",full:"Cost Per Lead",def:"Модель выплат за каждую регистрацию без обязательного депозита. Используется редко, обычно при высоком качестве трафика и доверии к партнёру.",simple:"Партнёру платят уже за то что человек просто зарегистрировался — без депозита. Очень редкая модель для особо проверенных партнёров."},
+    {term:"Hybrid Deal",full:"Гибридная сделка",def:"Комбинированная модель выплат: CPA + RevShare. Аффилейт получает фиксированную сумму за FTD и процент от дохода игрока в долгосрочной перспективе.",simple:"И то, и другое сразу: за каждого нового игрока $50 сразу, плюс ещё 20% от его проигрышей каждый месяц. Быстрые деньги и доход в будущем."},
+    {term:"Negative Carryover",full:"Перенос минуса",def:"Практика, при которой убыток оператора от крупных выигрышей переносится на следующий месяц и вычитается из будущих выплат аффилейту.",simple:"Один из игроков партнёра крупно выиграл — казино ушло в минус. Этот минус записывается партнёру в «долг» и вычитается из следующих выплат. Очень невыгодное условие."},
+    {term:"Chargebacks",full:"Чарджбеки",def:"Возврат платежей игроков через платёжную систему или банк. Вычитаются из NGR и снижают выплаты аффилейту.",simple:"Игрок позвонил в банк и сказал «я не делал этот платёж» — банк вернул ему деньги. Казино теряет эту сумму, и она вычитается из расчётов с партнёром."},
+    {term:"Hold",full:"Удержание",def:"Временное удержание выплат аффилейту для верификации трафика или разрешения спорных ситуаций.",simple:"Выплату партнёру временно «заморозили» — деньги есть, но их не перечисляют пока идёт проверка. Как посылка на таможне."},
+    {term:"Deduction",full:"Вычет",def:"Сумма, вычитаемая из комиссии аффилейта: бонусы игрокам, процессинговые сборы, налоги, фрод-возвраты.",simple:"Разные вещи которые вычитают из того что должны заплатить партнёру. Как из зарплаты вычитают налоги — на руки получаешь меньше чем написано в договоре."}
+  ]},
+  {id:"ch3",title:"Игроки и активность",icon:"🎮",type:"glossary",terms:[
+    {term:"Wager / Вейджер",full:"Wagering Requirement",def:"Требование по обороту ставок, которое игрок должен выполнить перед выводом бонусных средств. x30 означает ставки на сумму в 30 раз больше бонуса.",simple:"Казино дало игроку $100 бонуса и говорит: «прокрути их 30 раз прежде чем выводить». Нужно поставить ставок на $3000 — только тогда можешь забрать деньги."},
+    {term:"Activity Rate",full:"Процент активных игроков",def:"Доля активных игроков от общего числа привлечённых. Показывает качество и вовлечённость трафика. Низкий Activity Rate сигнализирует о проблемах с источником.",simple:"Из 100 игроков которых привёл партнёр — сколько из них реально играют? Если только 10 — значит 90 человек зашли, взяли бонус и пропали. Плохой знак."},
+    {term:"Retention Rate",full:"Удержание игроков",def:"Процент игроков, возвращающихся для повторной игры после первого взаимодействия. Высокий Retention Rate = ценный долгосрочный игрок.",simple:"Сколько игроков возвращается снова. Высокий — значит людям нравится и они продолжают играть. Низкий — заходят один раз и больше не приходят."},
+    {term:"Churn Rate",full:"Отток игроков",def:"Процент игроков, прекративших активность за период. Обратный показатель Retention Rate. Высокий Churn может негативно влиять на RevShare-выплаты.",simple:"Противоположность retention — сколько игроков ушло и больше не вернулось. Высокий отток = плохо. В RevShare это больно: игроки уходят, а доход падает."},
+    {term:"LTV",full:"Lifetime Value",def:"Суммарный доход, принесённый игроком за всё время активности. Ключевой показатель ценности трафика. Высокий LTV оправдывает высокий CPA.",simple:"Сколько денег один игрок принёс казино за всё время пока играл. Если игрок «стоит» $500 в сумме — можно заплатить партнёру $100 CPA и всё равно заработать."},
+    {term:"ARPU",full:"Average Revenue Per User",def:"Средний доход с одного игрока за период. ARPU = NGR / Количество активных игроков.",simple:"Берём весь доход за месяц и делим на количество игроков — получаем сколько в среднем приносит один человек. Помогает сравнивать партнёров между собой."},
+    {term:"Player Value",full:"Ценность игрока",def:"Комплексная оценка игрока: депозиты, частота ставок, LTV. Влияет на решение оператора об оплате CPA и условиях сделки с аффилейтом.",simple:"Насколько ценен конкретный игрок в целом: много ли он вносит, часто ли играет, долго ли остаётся. Если партнёр приводит таких игроков — ему дают лучшие условия."},
+    {term:"VIP Player",full:"VIP-игрок",def:"Высокостатусный игрок с крупными депозитами и высокой активностью. Часто привлекается отдельными условиями и выделяется в особые KPI-сегменты.",simple:"Игрок который вносит очень много и играет постоянно. «Кит» казино. Один такой игрок может приносить больше дохода чем 100 обычных."},
+    {term:"Dormant Player",full:"Неактивный игрок",def:"Игрок, давно не совершавший депозитов или ставок. Используется операторами как повод для ретаргетинговых кампаний.",simple:"Игрок который был активен, но давно пропал. «Спящий» клиент. Казино пытается его разбудить письмами или специальными бонусами."},
+    {term:"Self-Exclusion",full:"Самоисключение",def:"Инструмент ответственной игры: игрок самостоятельно блокирует свой аккаунт. Такие игроки исключаются из статистики и не засчитываются как валидные лиды.",simple:"Игрок сам попросил казино заблокировать его аккаунт — чаще всего из-за зависимости. Такой человек уже не считается нашим игроком и не засчитывается в показатели."}
+  ]},
+  {id:"ch4",title:"Качество трафика и комплаенс",icon:"🔍",type:"glossary",terms:[
+    {term:"Cap",full:"Лимит FTD",def:"Ограничение на количество оплачиваемых FTD (или других конверсий) в рамках договора или за период. Трафик сверх Cap может не оплачиваться.",simple:"Договорились платить партнёру максимум за 100 игроков в месяц. Если он привёл 150 — за 50 лишних можем не платить. Это и есть Cap — потолок."},
+    {term:"Overcap",full:"Превышение лимита",def:"Ситуация, когда аффилейт привлекает больше FTD, чем предусмотрено Cap. Такой трафик может идти бонусом, по сниженной ставке или не оплачиваться вовсе.",simple:"Партнёр привёл больше игроков чем мы договорились оплатить. Лишние — «над крышей». Иногда за них платят меньше, иногда не платят вообще."},
+    {term:"Fraud Traffic",full:"Фродовый трафик",def:"Нечестный трафик: боты, мультиаккаунты, украденные данные, искусственные конверсии. Обнаружение фрода ведёт к блокировке аккаунта и аннулированию выплат.",simple:"Партнёр жульничает — присылает не настоящих людей, а ботов или фиктивные аккаунты чтобы получить деньги. Если поймаем — не платим, блокируем."},
+    {term:"Multi-accounting",full:"Мультиаккаунтинг",def:"Создание нескольких аккаунтов одним игроком для получения бонусов. Нарушает правила оператора и считается фродом.",simple:"Один человек создал 5 аккаунтов под разными именами чтобы получить бонус 5 раз. Казино вычисляет таких и удаляет — а партнёр теряет эти FTD из зачёта."},
+    {term:"Bonus Abusers",full:"Бонусные охотники",def:"Игроки, регистрирующиеся исключительно ради бонусов без намерения играть на реальные деньги. Негативно влияют на NGR и могут аннулировать FTD.",simple:"Люди которые приходят только за бесплатными бонусами — берут, тратят, уходят. Казино с них почти ничего не зарабатывает, и они могут аннулировать выплату партнёру."},
+    {term:"Validation Period",full:"Период валидации",def:"Время, в течение которого оператор проверяет качество привлечённых игроков перед выплатой. Обычно составляет 30–60 дней после FTD.",simple:"Прежде чем заплатить партнёру — казино ждёт 30-60 дней и смотрит: реальные ли это игроки? Играют ли они? Если да — платят."},
+    {term:"Approved FTD",full:"Подтверждённый FTD",def:"FTD, прошедший все проверки оператора и признанный валидным для выплаты. Отличается от Raw FTD — первичного неподтверждённого показателя.",simple:"FTD который прошёл все проверки и казино говорит «окей, этот считается, платим». До проверки — «сырой» FTD. После — «одобренный»."},
+    {term:"Duplicate",full:"Дубликат",def:"Игрок, уже зарегистрированный в системе оператора до перехода по аффилейт-ссылке. Дубликаты не засчитываются как новые FTD.",simple:"Игрок уже был зарегистрирован в казино раньше — просто снова нажал нашу ссылку. Это не новый игрок. За него не платят, он «дубль»."},
+    {term:"Clawback",full:"Возврат выплаты",def:"Ситуация, когда оператор возвращает уже выплаченную комиссию из-за выявленного фрода, нарушения условий или ошибки в начислении.",simple:"Казино уже заплатило партнёру, а потом обнаружило что те игроки были фиктивными. Казино забирает деньги обратно. Это и есть клобэк."},
+    {term:"KYC",full:"Know Your Customer",def:"Верификация личности игрока оператором. Игроки, не прошедшие KYC, могут не засчитываться как валидные лиды и не включаться в отчётность.",simple:"Казино просит игрока подтвердить личность — загрузить паспорт. Пока не подтвердил — не считается «настоящим» игроком. Защита от мошенников."},
+    {term:"AML",full:"Anti-Money Laundering",def:"Политика противодействия отмыванию денег. Игроки под AML-проверкой могут быть заморожены до выяснения обстоятельств.",simple:"Казино обязано следить чтобы через него не «отмывали» грязные деньги. Если игрок вносит странно большие суммы — его «замораживают» и проверяют. Закон обязывает."},
+    {term:"Responsible Gambling",full:"Ответственная игра",def:"Набор инструментов и политик для защиты игроков (лимиты депозитов, самоисключение, охлаждающий период). Влияет на квалификацию лидов.",simple:"Казино должно заботиться об игроках — давать возможность поставить лимит на траты, взять паузу, заблокировать себя. Это требования лицензии."}
+  ]},
+  {id:"ch5",title:"Партнёрские условия и сделки",icon:"🤝",type:"glossary",terms:[
+    {term:"KPI",full:"Key Performance Indicator",def:"Ключевые показатели эффективности, по которым оценивается качество трафика аффилейта. Могут включать: минимальное количество FTD, Baseline, Wager, RD rate, Activity Rate.",simple:"Список конкретных цифр по которым мы оцениваем — хорошо партнёр работает или нет. Как оценки в школе: привёл 50 FTD ✅, retention выше 40% ✅, фрода нет ✅ — молодец."},
+    {term:"Deal Terms",full:"Условия сделки",def:"Полный набор параметров партнёрского соглашения: модель оплаты, ставки, Cap, сроки выплат, KPI, географические ограничения и запрещённые источники трафика.",simple:"Все правила нашего договора с партнёром в одном месте: сколько платим, за что, откуда принимаем трафик, когда выплачиваем, какие условия нужно выполнить."},
+    {term:"IO",full:"Insertion Order",def:"Формальный документ, фиксирующий условия конкретной рекламной кампании: бюджет, сроки, форматы, KPI. Юридически обязывающий документ.",simple:"Официальная бумага: «мы договорились вот на это». Подписали оба — теперь это закон. Если кто-то нарушит — можно предъявить этот документ."},
+    {term:"Affiliate Agreement",full:"Партнёрское соглашение",def:"Основной договор между оператором и аффилейтом, определяющий права, обязанности, модели выплат и ответственность сторон.",simple:"Главный договор с партнёром — как трудовой договор, только для рекламного сотрудничества. Там написано кто что должен делать и что будет если кто-то нарушит."},
+    {term:"GEO / Гео",full:"Geography",def:"Географическое ограничение трафика. Операторы принимают игроков из определённых стран. Трафик из неразрешённых GEO не засчитывается и не оплачивается.",simple:"Из каких стран принимаем игроков. Казино работает, например, только в Германии и Польше. Партнёр привёл игрока из России — не считается, за него не заплатят."},
+    {term:"Tier 1 / 2 / 3",full:"Уровни рынков",def:"Классификация рынков по платёжеспособности. Tier 1 — развитые (UK, DE, CA), Tier 2 — развивающиеся (PL, CZ), Tier 3 — формирующиеся (LATAM, SEA).",simple:"Деление стран на «богатые», «средние» и «бедные» рынки. В Tier 1 (Великобритания, Германия) игроки вносят больше — поэтому там CPA выше."},
+    {term:"White Label",full:"Белая метка",def:"Лицензированная платформа оператора под собственным брендом. Аффилейты могут работать с несколькими White Label брендами одного холдинга.",simple:"Казино которое выглядит как отдельный бренд, но на самом деле работает на платформе другой компании. Как кола в разных кафе — рецепт одинаковый, но под разным названием."},
+    {term:"Brand Exclusivity",full:"Эксклюзивность бренда",def:"Запрет аффилейту продвигать конкурирующие бренды одновременно. Часто предлагается в обмен на повышенные ставки комиссии.",simple:"«Работай только с нами, не рекламируй конкурентов — и мы дадим тебе лучшие условия». Партнёр получает больше денег, но не может продвигать другие казино."},
+    {term:"Payment Terms",full:"Условия выплат",def:"Сроки и условия начисления комиссий: Net 30 (через 30 дней после закрытия периода), Net 15 и т.д. Включают минимальный порог выплаты.",simple:"Когда именно мы платим партнёру. Net 30 = деньги приходят через 30 дней после конца месяца. То есть за январь — платим в начале марта."},
+    {term:"Min Payout Threshold",full:"Минимальный порог выплаты",def:"Минимальная сумма начисленных комиссий, при которой производится выплата. При недостижении порога сумма переносится на следующий период.",simple:"Платим только если накопилось хотя бы $100. Заработал за месяц $40 — не выплачиваем, переносим на следующий."},
+    {term:"Benchmark",full:"Ориентир / Эталон",def:"Референсные показатели для сравнения качества трафика. Аффилейт, систематически не достигающий бенчмарков, может получить пересмотр условий.",simple:"Средние показатели по всем нашим партнёрам — что считается «нормой». Если партнёр стабильно хуже этой нормы — разговариваем с ним о пересмотре условий."},
+    {term:"Volume Bonus",full:"Бонус за объём",def:"Дополнительная выплата или повышение ставки при достижении аффилейтом определённого объёма FTD или NGR за период.",simple:"Привёл 100 игроков — стандартная ставка. Привёл 200+ — даём повышенную ставку или дополнительный бонус. Чем больше, тем выгоднее условия."}
+  ]},
+  {id:"ch6",title:"Трекинг и аналитика",icon:"📊",type:"glossary",terms:[
+    {term:"Tracking Link",full:"Трекинговая ссылка",def:"Уникальная ссылка с идентификатором аффилейта для отслеживания переходов и конверсий. Основной инструмент атрибуции.",simple:"Специальная ссылка с «именем» партнёра внутри. Когда кто-то по ней нажимает — система знает: это пришёл от вот этого конкретного партнёра."},
+    {term:"Dashboard",full:"Дашборд",def:"Личный кабинет аффилейта в партнёрской программе с доступом к статистике: клики, регистрации, FTD, комиссии, состояние выплат.",simple:"Личный кабинет партнёра где видно всё: сколько кликов было, сколько игроков пришло, сколько денег заработано и когда будет выплата."},
+    {term:"Affiliate Platform",full:"Платформа аффилейт-программы",def:"ПО, управляющее партнёрской программой: трекинг, статистика, начисление комиссий. Примеры: Affilka, Income Access, MyAffiliates, Softswiss.",simple:"Программа или сайт через который казино управляет всеми партнёрами. Как CRM, только для аффилейтов. Там хранятся все ссылки, статистика и выплаты."},
+    {term:"Real-Time Reporting",full:"Отчётность в реальном времени",def:"Возможность видеть актуальную статистику без задержек. Критически важно для оперативной оптимизации кампаний.",simple:"Данные обновляются прямо сейчас, без ожидания. Кликнул игрок — ты уже это видишь. Не нужно ждать конца дня или месяца."},
+    {term:"Reconciliation",full:"Сверка данных",def:"Сопоставление данных из системы аффилейта и системы оператора для выявления расхождений. Проводится перед начислением выплат.",simple:"Партнёр говорит «у меня 85 FTD», мы говорим «у нас 71». Садимся, сравниваем по одному — кто прав, кто ошибся, почему расходятся цифры."},
+    {term:"Discrepancy",full:"Расхождение",def:"Разница между данными трекинга аффилейта и данными оператора. Возникает из-за технических сбоев, блокировщиков рекламы или разных методологий подсчёта.",simple:"Партнёр считает одно, мы считаем другое. Это нормально — системы могут немного по-разному считать. Надо разобраться откуда разница и договориться."},
+    {term:"UTM Parameters",full:"UTM-метки",def:"Стандартные параметры URL для отслеживания источников трафика в Google Analytics: utm_source, utm_medium, utm_campaign, utm_content, utm_term.",simple:"Добавки к ссылке которые говорят: «этот игрок пришёл из email-рассылки, из кампании «январь», с баннера №3». Помогает понять что именно сработало."},
+    {term:"Cohort Analysis",full:"Когортный анализ",def:"Анализ поведения групп игроков, привлечённых в один период. Позволяет отследить LTV и Retention Rate по временным срезам.",simple:"Смотрим как ведут себя игроки которые пришли в один и тот же месяц. Помогает понять насколько «долгоживущий» трафик у партнёра."},
+    {term:"Funnel",full:"Воронка конверсий",def:"Последовательность этапов от клика до FTD: Клик → Регистрация → Депозит. Анализ воронки выявляет узкие места в конверсии.",simple:"Как труба: 1000 человек кликнули → 200 зарегистрировались → 30 внесли деньги. На каждом шаге люди «отваливаются». Смотрим где потери самые большие — там и проблема."},
+    {term:"A/B Test",full:"Сплит-тест",def:"Тестирование двух вариантов рекламных материалов или посадочных страниц для определения более эффективного. Стандартный метод оптимизации CR.",simple:"Делаем два варианта баннера: красный и синий. Показываем разным людям — и смотрим какой вариант приносит больше регистраций. Побеждает лучший."},
+    {term:"Reporting Period",full:"Отчётный период",def:"Временной интервал, за который рассчитываются статистика и выплаты. Обычно — календарный месяц.",simple:"Период за который считаем итоги — обычно месяц. С 1 по 31 января — это один период. По его итогам начисляем выплату."}
+  ]},
+  {id:"ch7",title:"Маркетинг и трафик",icon:"📣",type:"glossary",terms:[
+    {term:"SEO",full:"Search Engine Optimization",def:"Оптимизация сайта для органического поиска. Один из основных долгосрочных источников трафика: обзоры казино, рейтинги, статьи по ключевым словам.",simple:"Партнёр пишет статьи типа «лучшие казино 2025» — и когда кто-то гуглит это, попадает на его сайт. Бесплатный трафик из поиска. Медленно строить, но дёшево в долгую."},
+    {term:"PPC",full:"Pay-Per-Click",def:"Контекстная реклама с оплатой за клик (Google Ads, Bing Ads). Быстрый источник трафика, требующий соблюдения политик платформ по гемблингу.",simple:"Платная реклама в Google — партнёр платит каждый раз когда кто-то нажимает его объявление. Быстро, но дорого."},
+    {term:"Social Media Traffic",full:"Трафик из соцсетей",def:"Привлечение игроков через Facebook, Instagram, TikTok, Telegram, YouTube. Имеет строгие ограничения на рекламу гемблинга в большинстве платформ.",simple:"Партнёр привлекает игроков через посты, видео, каналы в соцсетях. Сложно — многие платформы запрещают рекламу казино. Но Telegram-каналы работают активно."},
+    {term:"Email Marketing",full:"Email-маркетинг",def:"Рассылки базе подписчиков с предложениями казино. Один из наиболее конвертируемых каналов при качественной базе.",simple:"У партнёра есть база людей которые подписались на его рассылку. Он шлёт им письма с предложениями казино. Если база хорошая — конвертирует очень хорошо."},
+    {term:"Push Notifications",full:"Push-уведомления",def:"Браузерные или мобильные уведомления пользователям. Используются для ретаргетинга и реактивации аудитории.",simple:"Те всплывающие уведомления на телефоне или в браузере — «Эй, ты не заходил давно! Вот тебе бонус». Партнёры используют их чтобы напомнить о себе."},
+    {term:"Native Advertising",full:"Нативная реклама",def:"Рекламные материалы, интегрированные в контент площадки (Taboola, Outbrain). Выглядят как редакционный контент.",simple:"Реклама которая выглядит как обычная статья или новость, а не как баннер. «Топ 5 казино для начинающих» — читаешь и не сразу понимаешь что это реклама."},
+    {term:"Influencer Marketing",full:"Маркетинг через инфлюенсеров",def:"Продвижение через блогеров и стримеров. Особенно эффективно на Twitch и YouTube для казино и ставок на спорт.",simple:"Стример на Twitch играет в казино в прямом эфире — его зрители видят это и регистрируются. Или YouTuber делает обзор — в описании его аффилейт-ссылка."},
+    {term:"Landing Page",full:"Посадочная страница",def:"Страница, на которую попадает пользователь после клика. Качество лендинга критически влияет на CR регистрации.",simple:"Страница куда человек попадает после нажатия на рекламу. Если страница красивая и понятная — он регистрируется. Если страшная и непонятная — закрывает вкладку."},
+    {term:"Pre-lander",full:"Прелендер",def:"Промежуточная страница между источником трафика и сайтом оператора. Разогревает пользователя, повышает CR и снижает процент отказов.",simple:"Страничка-«разогрев» перед казино: «Узнай свой везучий номер!». Человек уже вовлёкся — и потом охотнее регистрируется."},
+    {term:"Creatives",full:"Рекламные материалы",def:"Баннеры, видео, тексты объявлений и другие материалы для продвижения. Предоставляются операторами или создаются аффилейтом самостоятельно.",simple:"Всё что видит пользователь до того как нажать — баннеры, видеоролики, тексты объявлений. Казино обычно готовит их и даёт партнёру."},
+    {term:"Blacklist / Whitelist",full:"Чёрный / Белый список",def:"Blacklist — запрещённые источники трафика. Whitelist — одобренные источники. Нарушение blacklist ведёт к отключению от программы.",simple:"Чёрный список = «сюда нельзя». Белый список = «вот откуда можно». Если партнёр гонит трафик из «чёрного» места — договор расторгаем."},
+    {term:"Media Buy",full:"Медиабаинг",def:"Закупка рекламного трафика на площадках: тизерные сети, RTB, прямые размещения. Требует значительного бюджета и опыта.",simple:"Партнёр покупает показы рекламы оптом. Нужен большой бюджет и опыт, но можно масштабироваться очень быстро."}
+  ]},
+  {id:"ch8",title:"Работа аффилейт-менеджера",icon:"👤",type:"glossary",terms:[
+    {term:"Affiliate Manager",full:"Аффилейт-менеджер",def:"Сотрудник оператора, ответственный за привлечение, развитие и поддержку аффилейтов. Ключевое контактное лицо между партнёром и оператором.",simple:"Человек со стороны казино который общается с партнёрами: подключает новых, помогает существующим, следит за качеством трафика, договаривается об условиях."},
+    {term:"Account Manager",full:"Менеджер по аккаунтам",def:"Специалист, управляющий отношениями с существующими аффилейтами: разбор статистики, пересмотр условий, решение проблем.",simple:"Менеджер который «ведёт» конкретных партнёров — регулярно с ними общается, разбирает их цифры, помогает расти и решает проблемы."},
+    {term:"QC",full:"Quality Check",def:"Контроль качества трафика аффилейта: соответствие KPI, выявление фрода, валидация FTD. Результаты QC определяют выплаты.",simple:"Проверка: а трафик который прислал партнёр — он настоящий? Игроки живые? KPI выполнены? Только после этой проверки решается платить или нет."},
+    {term:"Onboarding",full:"Онбординг",def:"Процесс подключения нового аффилейта к программе: оформление документов, согласование условий, выдача материалов, обучение работе с платформой.",simple:"Знакомство и подключение нового партнёра: объясняем как всё работает, подписываем договор, даём ссылки и баннеры, показываем кабинет. Как первый день на работе."},
+    {term:"Payout Schedule",full:"График выплат",def:"Установленные даты начисления и перевода комиссий. Обычно выплаты производятся ежемесячно в фиксированные даты.",simple:"Расписание когда платим партнёрам. Например: каждый месяц 10-го числа. Партнёр знает — к 10-му ждёт деньги на счёт."},
+    {term:"Dispute",full:"Спор / Разногласие",def:"Официальное несогласие аффилейта с данными или суммой выплаты. Решается путём сверки данных между аффилейтом и оператором.",simple:"Партнёр говорит «вы посчитали неправильно, я заработал больше». Это официальный спор. Нужно сесть и разобраться — у кого данные правильные."},
+    {term:"Escalation",full:"Эскалация",def:"Передача нерешённого вопроса на более высокий уровень: от менеджера к руководителю или директору партнёрской программы.",simple:"Менеджер не смог решить проблему сам — передаёт её наверх, руководителю. Как в поддержке: если оператор не помог, просишь позвать старшего."},
+    {term:"Compliance Check",full:"Проверка соответствия",def:"Аудит рекламных материалов и методов аффилейта на соответствие лицензионным требованиям регулятора и внутренним правилам оператора.",simple:"Проверяем: партнёр рекламирует нас правильно? Нет ли нарушений законов? Не обещает ли он игрокам то чего мы не давали обещать? Это важно для лицензии казино."},
+    {term:"Performance Review",full:"Обзор эффективности",def:"Регулярная встреча аффилейт-менеджера с партнёром для анализа результатов, обсуждения стратегии и согласования новых условий.",simple:"Регулярный «разбор полётов» с партнёром: что получилось, что нет, что можно улучшить, пересмотреть ли условия. Раз в месяц или квартал."},
+    {term:"Top Affiliate",full:"Топовый аффилейт",def:"Партнёр, генерирующий наибольший объём качественного трафика. Пользуется приоритетной поддержкой, эксклюзивными условиями и персональным менеджером.",simple:"Лучший партнёр — приводит много хороших игроков и делает это стабильно. Ему дают особые условия, быстрее отвечают и иногда дают эксклюзивные офферы."},
+    {term:"Sub-Affiliate",full:"Суб-аффилейт",def:"Партнёр, привлечённый другим аффилейтом. Аффилейт-рекрутер получает процент от заработка суб-партнёра в рамках многоуровневой программы.",simple:"Партнёр А привёл партнёра Б в нашу программу. Теперь партнёр А получает небольшой процент от заработка Б. Как сетевой маркетинг, только в аффилейт-сфере."}
+  ]},
+  {id:"ch9",title:"Продукты и типы игр",icon:"🎰",type:"glossary",terms:[
+    {term:"Casino",full:"Онлайн-казино",def:"Платформа с игровыми автоматами, настольными играми и live-дилерами. Основной продукт большинства iGaming операторов.",simple:"Сайт где играют на деньги: слоты, рулетка, карточные игры. То что большинство людей представляют когда слышат «онлайн-казино»."},
+    {term:"Sportsbook",full:"Букмекер",def:"Платформа для ставок на спортивные события. Часто объединяется с казино в рамках одного бренда. Имеет особые KPI (маржа, коэффициенты).",simple:"Сайт где ставят на спорт: футбол, теннис, бокс. Иногда это отдельный сайт, иногда раздел внутри казино. Аудитория другая — любители спорта."},
+    {term:"Live Casino",full:"Живое казино",def:"Казино с живыми дилерами в реальном времени. Популярный продукт с высоким средним чеком и хорошим Retention Rate.",simple:"Играешь онлайн, но напротив тебя живой человек-дилер через камеру. Как настоящее казино, только из дома. Игроки там обычно тратят больше и задерживаются дольше."},
+    {term:"Slots",full:"Игровые автоматы",def:"Наиболее распространённый тип игр в онлайн-казино. Привлекает широкую аудиторию благодаря низкому порогу входа.",simple:"Крутишь барабаны — выпадают картинки. Самые простые игры, никаких правил учить не надо. Поэтому большинство новичков начинают именно со слотов."},
+    {term:"Poker",full:"Покер",def:"Карточная игра на деньги с собственной экосистемой: турниры и кэш-столы. Требует специализированных аффилейтов и сообществ.",simple:"Карточная игра где играешь против других людей, а не против казино. Требует навыков. Аффилейты для покера — это часто форумы и сообщества игроков."},
+    {term:"Bingo",full:"Бинго",def:"Социально-казуальная игра. Популярна среди женской аудитории старшего возраста на UK-рынке. Имеет отдельные аффилейт-вертикали.",simple:"Простая лотерейная игра — зачёркиваешь цифры. Популярна среди женщин 40+ особенно в Великобритании. Совсем другая аудитория чем у слотов."},
+    {term:"eSports Betting",full:"Ставки на киберспорт",def:"Букмекерские ставки на турниры по видеоиграм. Быстрорастущая вертикаль с молодой платёжеспособной аудиторией.",simple:"Ставки на компьютерные игры — CS:GO, Dota 2, League of Legends. Молодая аудитория, быстро растёт. Партнёры там обычно из игровых сообществ и Twitch."},
+    {term:"Crypto Casino",full:"Крипто-казино",def:"Казино, принимающее криптовалюты как основной метод оплаты. Часто работает без стандартной лицензии, привлекая аудиторию, предпочитающую анонимность.",simple:"Казино где платишь биткоином или другой криптой. Привлекает тех кто хочет анонимности. Часто работает без обычной лицензии."},
+    {term:"RTP",full:"Return to Player",def:"Теоретический процент возврата ставок игроку. RTP 96% означает, что казино оставляет 4% от оборота. Влияет на привлекательность игр для игроков.",simple:"Если поставить $100, теоретически вернётся $96 — казино оставит $4. RTP 96% = «честная» игра. Чем выше RTP — тем лучше для игрока, но меньше зарабатывает казино."},
+    {term:"iGaming",full:"Interactive Gaming",def:"Общее название индустрии интерактивных онлайн-игр на деньги: казино, покер, ставки на спорт, лотереи. Термин охватывает весь рынок партнёрских программ.",simple:"Одно слово для всей индустрии: онлайн-казино, покер, букмекеры, лотереи — всё вместе. Когда говорим «iGaming» — имеем в виду всю эту сферу целиком."}
+  ]},
+  {id:"ch10",title:"Формулы и прибыльность",icon:"📐",type:"formulas"},
+  {id:"ch11",title:"Карта качества: кейсы",icon:"🗂️",type:"quality"}
+];
+
+const FORMULAS=[
+  {title:"CPA — окупается ли выплата?",color:"#1A237E",formula:"Окупаемость = NGR игрока ÷ CPA-ставка × 100%\n\nПример: NGR = $120, CPA = $100\n→ 120 ÷ 100 × 100% = 120% ✅",note:"Если результат выше 100% — сделка в плюсе. Ниже 100% — мы платим партнёру больше, чем зарабатываем с его игроков. Смотрим средний NGR на FTD — если стабильно ниже CPA, пересматриваем ставку.",tags:[{text:"NGR > CPA = прибыль",type:"good"},{text:"NGR < CPA = убыток",type:"bad"},{text:"NGR ≈ CPA = в нуле",type:"warn"}]},
+  {title:"RevShare — сколько мы отдаём?",color:"#283593",formula:"Наша маржа = NGR × (1 − RevShare%)\n\nПример: NGR = $1000, RevShare = 35%\n→ $1000 × 0.65 = $650 нам ✅",note:"Чем выше RevShare%, тем меньше остаётся оператору. При 50%+ сделке убедись, что LTV игроков высокий и нет Negative Carryover — иначе крупный выигрыш выбьет нас в минус.",tags:[{text:"25–35% = норма",type:"good"},{text:"40–45% = нужен сильный LTV",type:"warn"},{text:"50%+ = риск убытка",type:"bad"}]},
+  {title:"Hybrid — считаем совокупно",color:"#303F9F",formula:"Итог = (FTD × CPA) + (NGR × RevShare%)\nПрибыль = NGR_total − выплата партнёру\n\nПример: 10 FTD × $80 + $2000 NGR × 25%\n= $800 + $500 = $1300 выплата\nNGR $2000 − $1300 = $700 нам ✅",note:"Гибрид даёт партнёру деньги сразу (CPA) + мотивирует на качество (RevShare). Для нас важно, чтобы суммарная выплата не превышала NGR.",tags:[{text:"NGR > суммарной выплаты ✅",type:"good"},{text:"Выплата > NGR = убыток ❌",type:"bad"}]},
+  {title:"Конверсия и качество трафика",color:"#1565C0",formula:"CR (клик→FTD) = FTD ÷ Клики × 100%\nНорма: 1–5%\n\nRD Rate = RD ÷ FTD × 100%\nНорма: >40%\n\nActivity Rate = активные ÷ всего × 100%\nНорма: >50% за первые 30 дней",note:"Хороший трафик = высокий CR + высокий RD Rate + высокий Activity Rate. Если FTD много, но все показатели низкие — трафик мусорный, даже при выполнении Cap.",tags:[{text:"Все три в норме = платим ✅",type:"good"},{text:"Один-два провалены = QC ❌",type:"bad"}]}
+];
+
+const SIGNAL=[
+  {m:"NGR на FTD",g:"Выше CPA-ставки",b:"Ниже CPA-ставки",a:"Снизить CPA или поднять Baseline"},
+  {m:"RD Rate",g:">40% игроков делают RD",b:"<20% — почти все уходят после FTD",a:"Запросить данные по источнику, проверить на бонус-хантеров"},
+  {m:"Activity Rate",g:">50% активны 30+ дней",b:"<30% — трафик не конвертирует",a:"Пересмотреть источник трафика, проверить GEO"},
+  {m:"Baseline",g:"80%+ игроков выше baseline",b:"<50% — большинство ниже минимума",a:"Поднять baseline или переговорить по условиям"},
+  {m:"NGR / GGR ratio",g:"NGR = 60–80% от GGR",b:"NGR близок к нулю или отрицательный",a:"Проверить бонусные злоупотребления, крупные выигрыши"},
+  {m:"Wager выполнение",g:"Большинство выполнили вейджер",b:"Массово выводят без оборота",a:"Ужесточить проверку бонусных условий"},
+  {m:"Duplicate rate",g:"<5% дубликатов",b:">15% — партнёр гонит повторников",a:"Ручная проверка, возможный фрод"},
+  {m:"Chargeback rate",g:"<1% от депозитов",b:">3% — серьёзный риск",a:"Заморозить выплаты, эскалация к compliance"}
+];
+
+const CASES=[
+  {cr:"Онбординг",title:"Новый партнёр подключился, но не запустился через 2 недели",st:"fail",sit:"Партнёр зарегистрировался в программе, получил трекинговые ссылки, но трафик так и не пошёл. На связь выходит редко. Первого FTD нет.",act:"Связаться в течение 48 часов. Выяснить блокер: нет материалов? Не понял условия? Отправить welcome-кит: баннеры, условия, контакт менеджера. Поставить follow-up через 7 дней."},
+  {cr:"Онбординг",title:"Партнёр запустился и дал первые FTD в первую неделю",st:"pass",sit:"После онбординга партнёр сразу интегрировал ссылки, запустил кампанию и прислал первых игроков в течение 7 дней. CR и качество — в норме.",act:"Отправить похвалу, закрепить контакт. Уточнить объём: может ли масштабировать? Предложить приоритетный доступ к новым офферам. Занести в CRM как «активный»."},
+  {cr:"Офферы",title:"Партнёр использует старый оффер с устаревшим бонусом",st:"warn",sit:"Партнёр всё ещё продвигает бонус «100% до $200», хотя оператор обновил условия до «150% до $300». CR снижается — игроки видят неактуальную информацию.",act:"Уведомить об обновлении. Прислать новые баннеры и тексты. Объяснить как обновление влияет на его конверсию. Проверить через 5 дней — заменил ли материалы."},
+  {cr:"Офферы",title:"Партнёр просит эксклюзивный оффер под свою аудиторию",st:"pass",sit:"Партнёр с хорошим трафиком и стабильным качеством просит уникальный бонус — например, увеличенный фриспин-пакет для слот-трафика.",act:"Оценить объём и качество трафика за последние 3 месяца. Если показатели хорошие — согласовать кастомный оффер с командой. Установить KPI как условие эксклюзива."},
+  {cr:"Апсейл",title:"Партнёр работает только с одним брендом, хотя в портфеле есть смежные",st:"warn",sit:"Партнёр гонит качественный трафик на казино, но не знает что у оператора есть ещё букмекер и Live Casino — которые идеально подошли бы под его аудиторию.",act:"Сделать персональный питч: «Ваша аудитория подходит под X бренд, вот почему». Показать данные: средний CR и LTV по этому продукту. Предложить тестовый запуск на 30 дней."},
+  {cr:"Апсейл",title:"Партнёр успешно масштабировался — перешёл с CPA на Hybrid",st:"pass",sit:"Партнёр изначально работал на CPA. После 3 месяцев стабильного трафика с высоким RD Rate менеджер предложил Hybrid: CPA пониже + RevShare 25%. Партнёр согласился.",act:"Зафиксировать новые условия в IO. Поставить ревью через 60 дней: смотреть NGR, активность игроков."},
+  {cr:"Коммуникация",title:"Партнёр не отвечает больше 7 дней, трафик резко упал",st:"fail",sit:"Активный партнёр вдруг замолчал. FTD упали с 40 до 3 за неделю. Письма без ответа. Непонятно — технический сбой, смена источника или партнёр ушёл к конкуренту.",act:"Попробовать все каналы: email → Telegram → телефон. Если нет ответа 10+ дней — эскалация к руководителю. Проверить трекинг: ссылки работают? Подготовить retention-оффер."},
+  {cr:"Коммуникация",title:"Партнёр жалуется на расхождение в статистике",st:"warn",sit:"Партнёр видит в своём трекере 85 FTD, а в нашей системе только 71. Разница 14 игроков. Партнёр требует объяснений и пересчёта выплаты.",act:"Запросить детальный репорт с Sub-ID у партнёра. Провести Reconciliation: сверить по датам, IP, cookie. Объяснить причину расхождения. Ответить в течение 48 часов."},
+  {cr:"Ретенция партнёра",title:"Топовый партнёр начал переговоры с конкурентом",st:"fail",sit:"Стало известно что один из топ-5 партнёров рассматривает переход к конкуренту, который предложил CPA на $20 выше. Если уйдёт — потеря ~15% ежемесячного трафика.",act:"Немедленно запланировать звонок. Подготовить counter-offer: повышение ставки ИЛИ Hybrid с RevShare ИЛИ Volume Bonus. Показать партнёру его LTV-данные. Эскалация к Head of Affiliates."},
+  {cr:"QC / Фрод",title:"У партнёра высокий FTD, но нулевой RD и Activity Rate <10%",st:"fail",sit:"Партнёр за месяц привёл 120 FTD — рекорд. Но почти никто не вернулся: RD Rate 8%, Activity Rate 9%. NGR почти нулевой. Классическая картина бонус-хантеров или мультиаккаунтинга.",act:"Заморозить выплату до завершения QC. Запросить Sub-ID разбивку. Передать данные в compliance. Если подтверждён фрод — Clawback + блокировка партнёра."},
+  {cr:"Performance Review",title:"Партнёр стабильно не выполняет KPI 3 месяца подряд",st:"warn",sit:"По договору партнёр должен давать 30 FTD в месяц. Три месяца подряд — 8, 11, 9. Условия невыгодны: держим повышенную CPA-ставку, а объёма нет.",act:"Провести Performance Review: разобрать причины — изменился источник? Сезонность? Предложить пересмотр: снизить CPA + убрать Cap или перевести на RevShare. Дать 30 дней на исправление с новыми KPI."}
+];
+
+const STATUS={pass:{label:"✅ Соответствует",bg:"#E8F5E9",color:"#2E7D32",border:"#A5D6A7"},fail:{label:"❌ Не соответствует",bg:"#FFEBEE",color:"#C62828",border:"#EF9A9A"},warn:{label:"⚠️ Требует внимания",bg:"#FFF8E1",color:"#E65100",border:"#FFE082"}};
+
+let currentId="cover";
+const expanded={};
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+
+function buildNav(){
+  const nav=document.getElementById("nav");
+  const glossaryChs=CHAPTERS.filter(c=>c.type==="glossary");
+  nav.innerHTML=CHAPTERS.map((ch,i)=>{
+    let num="";
+    if(ch.type==="glossary") num=`<div class="nav-num">ГЛ. ${glossaryChs.indexOf(ch)+1}</div>`;
+    else if(ch.type==="formulas") num=`<div class="nav-num">ГЛ. 10</div>`;
+    else if(ch.type==="quality") num=`<div class="nav-num">ГЛ. 11</div>`;
+    return `<div class="nav-item${ch.id===currentId?" active":""}" onclick="navigate('${ch.id}')"><span class="nav-icon">${ch.icon}</span><div>${num}<div class="nav-name">${esc(ch.title)}</div></div></div>`;
+  }).join("");
+}
+
+function updateNavBtns(){
+  const idx=CHAPTERS.findIndex(c=>c.id===currentId);
+  const btns=document.getElementById("nav-btns");
+  let h="";
+  if(idx>0) h+=`<button class="nav-btn" onclick="navigate('${CHAPTERS[idx-1].id}')">← Назад</button>`;
+  if(idx<CHAPTERS.length-1) h+=`<button class="nav-btn next" onclick="navigate('${CHAPTERS[idx+1].id}')">Вперёд →</button>`;
+  btns.innerHTML=h;
+}
+
+function updateBreadcrumb(){
+  const ch=CHAPTERS.find(c=>c.id===currentId);
+  document.getElementById("breadcrumb").textContent=ch.icon+" "+ch.title;
+}
+
+function navigate(id){
+  currentId=id;
+  document.getElementById("search-input").value="";
+  document.getElementById("search-results").innerHTML="";
+  buildNav();
+  updateNavBtns();
+  updateBreadcrumb();
+  renderPage();
+  document.getElementById("content").scrollTop=0;
+}
+
+function toggleSidebar(){
+  const sb=document.getElementById("sidebar");
+  const btn=document.getElementById("menu-btn");
+  if(sb.style.display==="none"){
+    sb.style.display="flex";
+    btn.textContent="✕";
+  } else {
+    sb.style.display="none";
+    btn.textContent="☰";
+  }
+}
+
+function toggleTerm(key){
+  expanded[key]=!expanded[key];
+  const body=document.getElementById("body-"+key);
+  const arrow=document.getElementById("arrow-"+key);
+  if(body){body.style.display=expanded[key]?"block":"none";}
+  if(arrow){arrow.className="term-arrow"+(expanded[key]?" open":"");}
+}
+
+function doSearch(val){
+  const res=document.getElementById("search-results");
+  if(val.length<2){res.innerHTML="";return;}
+  const allTerms=CHAPTERS.filter(c=>c.type==="glossary").flatMap(c=>c.terms.map(t=>({...t,chapterId:c.id,chapterTitle:c.title})));
+  const found=allTerms.filter(t=>t.term.toLowerCase().includes(val.toLowerCase())||t.full.toLowerCase().includes(val.toLowerCase()));
+  if(!found.length){res.innerHTML='<div style="color:#888;font-size:.78rem;padding:4px 2px;font-family:sans-serif">Ничего не найдено</div>';return;}
+  res.innerHTML=found.map(t=>`<div class="sr-item" onclick="navigateToTerm('${t.chapterId}','${t.term.replace(/'/g,"\\'")}')" ><div class="sr-term">${esc(t.term)}</div><div class="sr-ch">${esc(t.chapterTitle)}</div></div>`).join("");
+}
+
+function navigateToTerm(chId,term){
+  navigate(chId);
+  const key=chId+term;
+  expanded[key]=true;
+  setTimeout(()=>{
+    const body=document.getElementById("body-"+key);
+    const arrow=document.getElementById("arrow-"+key);
+    if(body){body.style.display="block";}
+    if(arrow){arrow.className="term-arrow open";}
+    const el=document.getElementById("card-"+key);
+    if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
+  },50);
+}
+
+function renderCover(){
+  return `<div class="cover-wrap">
+  <div class="cover-icon">📘</div>
+  <div class="cover-super">Профессиональный справочник</div>
+  <h1 class="cover-h1">Глоссарий</h1>
+  <h2 class="cover-h2">Аффилейт-менеджмент в iGaming</h2>
+  <div class="cover-line"></div>
+  <div class="cover-stats">
+    <div class="stat-box"><div class="stat-n">100+</div><div class="stat-l">терминов</div></div>
+    <div class="stat-box"><div class="stat-n">11</div><div class="stat-l">глав</div></div>
+    <div class="stat-box"><div class="stat-n">4</div><div class="stat-l">колонки для каждого</div></div>
+  </div>
+  <button class="cover-btn" onclick="navigate('toc')">Открыть содержание →</button>
+</div>`;
+}
+
+function renderToc(){
+  const items=CHAPTERS.filter(c=>c.id!=="cover"&&c.id!=="toc");
+  return `<div class="ch-super">Содержание</div><h1 class="ch-h1">Что внутри</h1><div class="toc-items">${items.map(ch=>`<div class="toc-item" onclick="navigate('${ch.id}')"><span class="toc-icon">${ch.icon}</span><div><div class="toc-name">${esc(ch.title)}</div>${ch.terms?`<div class="toc-count">${ch.terms.length} терминов</div>`:""}</div><span class="toc-arr">→</span></div>`).join("")}</div>`;
+}
+
+function renderGlossary(ch){
+  const gChs=CHAPTERS.filter(c=>c.type==="glossary");
+  const chNum=gChs.indexOf(ch)+1;
+  const terms=ch.terms.map((t,i)=>{
+    const key=ch.id+t.term;
+    const isExp=expanded[key];
+    return `<div class="term-card" id="card-${key}">
+  <div class="term-header" onclick="toggleTerm('${key.replace(/'/g,"\\'")}')" >
+    <div class="term-num">${i+1}</div>
+    <div style="flex:1"><div class="term-name">${esc(t.term)}</div><div class="term-full">${esc(t.full)}</div></div>
+    <div class="term-arrow${isExp?" open":""}" id="arrow-${key}">▼</div>
+  </div>
+  <div class="term-body" id="body-${key}" style="display:${isExp?"block":"none"}">
+    <div class="term-def"><div class="term-def-label">Определение</div><div class="term-def-text">${esc(t.def)}</div></div>
+    <div class="term-simple"><div class="term-simple-label">🟢 Объясняю просто</div><div class="term-simple-text">${esc(t.simple)}</div></div>
+  </div>
+</div>`;
+  }).join("");
+  return `<div class="ch-super">Глава ${chNum}</div><h1 class="ch-h1">${ch.icon} ${esc(ch.title)}</h1><div class="ch-line"></div>
+<div class="legend">
+  <div class="legend-item"><span class="legend-dot" style="background:#1C1C2E"></span>Термин</div>
+  <div class="legend-item"><span class="legend-dot" style="background:#9B8B6E"></span>Полное название</div>
+  <div class="legend-item"><span class="legend-dot" style="background:#2E7D32"></span>🟢 Объясняю просто</div>
+</div>
+<div class="term-list">${terms}</div>
+<div class="term-hint">Нажми на термин чтобы раскрыть определение</div>`;
+}
+
+function renderFormulas(){
+  const cards=FORMULAS.map(f=>`<div class="formula-card">
+  <div class="formula-head" style="background:${f.color}"><div class="formula-head-title">${esc(f.title)}</div></div>
+  <div class="formula-body">
+    <div class="formula-code">${esc(f.formula)}</div>
+    <div class="formula-note">${esc(f.note)}</div>
+    <div class="formula-tags">${f.tags.map(t=>`<span class="tag ${t.type}">${esc(t.text)}</span>`).join("")}</div>
+  </div>
+</div>`).join("");
+
+  const rows=SIGNAL.map((r,i)=>`<div class="signal-row" style="${i%2===0?"background:#FAFAF8":"background:#fff"}">
+  <div class="signal-metric">${esc(r.m)}</div>
+  <div class="signal-good">${esc(r.g)}</div>
+  <div class="signal-bad">${esc(r.b)}</div>
+  <div class="signal-action">${esc(r.a)}</div>
+</div>`).join("");
+
+  return `<div class="ch-super">Глава 10</div><h1 class="ch-h1">📐 Формулы и прибыльность</h1><div class="ch-line"></div>
+<p class="ch-intro">Базовые расчёты которые показывают — зарабатываем мы на этом партнёре или нет.</p>
+<div class="formula-cards">${cards}</div>
+<div class="sec-super">Сигнальная таблица</div>
+<h2 class="sec-h2">🚦 Прибыльная или убыточная сделка?</h2>
+<p class="sec-intro">Быстрый чеклист — смотри на эти показатели при ревью партнёра</p>
+<div class="signal-table">
+  <div class="signal-head"><span>Метрика</span><span>🟢 Прибыльно</span><span>🔴 Тревожно</span><span>Что делать</span></div>
+  ${rows}
+</div>`;
+}
+
+function renderQuality(){
+  const cases=CASES.map(c=>{
+    const st=STATUS[c.st];
+    return `<div class="case-card">
+  <div class="case-top">
+    <div><div class="case-criterion">${esc(c.cr)}</div><div class="case-title">${esc(c.title)}</div></div>
+    <span class="case-badge" style="background:${st.bg};color:${st.color};border:1px solid ${st.border}">${st.label}</span>
+  </div>
+  <div class="case-sit"><div class="case-sit-label">Ситуация</div><div class="case-sit-text">${esc(c.sit)}</div></div>
+  <div class="case-act"><div class="case-act-label">💡 Что делать</div><div class="case-act-text">${esc(c.act)}</div></div>
+</div>`;
+  }).join("");
+  return `<div class="ch-super">Глава 11</div><h1 class="ch-h1">🗂️ Карта качества: кейсы</h1><div class="ch-line"></div>
+<p class="ch-intro">Реальные ситуации — что происходит, как это выглядит и что должен сделать менеджер.</p>
+<div class="case-list">${cases}</div>`;
+}
+
+function renderPage(){
+  const ch=CHAPTERS.find(c=>c.id===currentId);
+  let html="";
+  if(ch.type==="cover") html=renderCover();
+  else if(ch.type==="toc") html=renderToc();
+  else if(ch.type==="glossary") html=renderGlossary(ch);
+  else if(ch.type==="formulas") html=renderFormulas();
+  else if(ch.type==="quality") html=renderQuality();
+  document.getElementById("content-inner").innerHTML=html;
+}
+
+buildNav();
+updateNavBtns();
+updateBreadcrumb();
+renderPage();
+</script>
+</body>
+</html>
